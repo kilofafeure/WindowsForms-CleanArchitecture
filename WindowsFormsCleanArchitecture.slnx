@@ -1,3 +1,10 @@
 <Solution>
+  <Folder Name="/InterfaceAdapters/">
+    <Project Path="Data/Data.csproj" Id="918c0d5a-43a6-4efb-b297-19b5e8839b7f" />
+    <Project Path="Models/Models.csproj" Id="edb3a99d-9400-4bce-b867-31b31491d9b3" />
+    <Project Path="Repository/Repository.csproj" Id="c8f0acfc-d860-4d3b-a342-adf22006a053" />
+  </Folder>
+  <Project Path="Application/ApplicationBusiness.csproj" Id="8bc3aa3d-4f7c-4dac-9ef0-23bf7e3e854d" />
+  <Project Path="Entities/Entities.csproj" Id="5c8b9776-3b5a-42d8-b3db-6481d26e737c" />
   <Project Path="WindowsFormsCleanArchitecture/WindowsFormsCleanArchitecture.csproj" />
 </Solution>

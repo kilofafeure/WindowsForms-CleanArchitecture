@@ -1,3 +1,12 @@
+using ApplicationBusiness;
+using ApplicationBusiness.Interfaces;
+using Data;
+using Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Repository;
+
 namespace WindowsFormsCleanArchitecture
 {
     internal static class Program
@@ -8,10 +17,36 @@ namespace WindowsFormsCleanArchitecture
         [STAThread]
         static void Main()
         {
+            var services = new ServiceCollection();
+            ConfigureServices(services);
+
+            using var serviceProvider = services.BuildServiceProvider();
+            using var scope = serviceProvider.CreateScope();
+
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            //ApplicationConfiguration.Initialize();
+            //Application.Run(new FormMain());
+
+            var mainForm = scope.ServiceProvider.GetRequiredService<FormMain>();
+            Application.Run(mainForm);
+        }
+
+        private static void ConfigureServices(IServiceCollection services)
+        {
+            var configuration = new ConfigurationBuilder()
+                                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                                    .Build();
+
+            services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+
+            services.AddTransient<AddBrand>();
+            services.AddTransient<IBrandRepository, BrandRepository>();
+            services.AddTransient<IRepository<Brand>, BrandRepository>();
+
+            services.AddTransient<FormMain>();
+            services.AddTransient<FormBrand>();
         }
     }
 }
