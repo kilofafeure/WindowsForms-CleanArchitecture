@@ -38,8 +38,14 @@ namespace WindowsFormsCleanArchitecture
                                     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
                                     .Build();
 
+            var connectionString =
+                Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+                ?? configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Connection string 'DefaultConnection' is not configured.");
+
             services.AddDbContext<AppDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+                options.UseNpgsql(connectionString));
 
             services.AddTransient<AddBrand>();
             services.AddTransient<IBrandRepository, BrandRepository>();

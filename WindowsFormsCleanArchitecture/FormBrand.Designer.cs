@@ -65,6 +65,7 @@
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Marcas";
+            Load += FormBrand_Load;
             ((System.ComponentModel.ISupportInitialize)DataGridBrand).EndInit();
             ResumeLayout(false);
         }

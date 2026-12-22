@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ApplicationBusiness.Interfaces;
+using Entities;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,9 +12,23 @@ namespace WindowsFormsCleanArchitecture
 {
     public partial class FormBrand : Form
     {
-        public FormBrand()
+        private IBrandRepository _repository;
+
+        public FormBrand(IBrandRepository repository)
         {
             InitializeComponent();
+            _repository = repository;
+        }
+
+        private async Task RefreshGrid()
+        {
+            var brands = await _repository.GetAllAsync();
+            DataGridBrand.DataSource = brands;
+        }
+
+        private async void FormBrand_Load(object sender, EventArgs e)
+        {
+            await RefreshGrid();
         }
     }
 }
