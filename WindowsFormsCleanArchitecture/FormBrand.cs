@@ -12,7 +12,7 @@ namespace WindowsFormsCleanArchitecture
 {
     public partial class FormBrand : Form
     {
-        private IBrandRepository _repository;
+        private readonly IBrandRepository _repository;
 
         public FormBrand(IBrandRepository repository)
         {

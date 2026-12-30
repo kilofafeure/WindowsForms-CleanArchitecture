@@ -29,17 +29,21 @@ namespace Repository
         public async Task<IEnumerable<Brand>> GetAllAsync()
             => await _context.Brands.Select(b => new Brand
             {
+                Id = b.Id,
                 Name = b.Name
             }).ToListAsync();
 
-        public async Task<Brand> GetByIdAsync(int id)
+        public async Task<Brand?> GetByIdAsync(int id)
         {
             var brandModel = await _context.Brands.FindAsync(id);
 
-            return new Brand
-            {
-                Name = brandModel?.Name ?? string.Empty
-            };
+            return brandModel is null
+                ? null
+                : new Brand
+                {
+                    Id = brandModel.Id,
+                    Name = brandModel.Name
+                };
         }
   
     }
