@@ -56,14 +56,23 @@
             // 
             // DataGridBrand
             // 
+            DataGridBrand.AllowUserToAddRows = false;
+            DataGridBrand.AllowUserToDeleteRows = false;
+            DataGridBrand.AllowUserToOrderColumns = true;
+            DataGridBrand.AllowUserToResizeRows = false;
             DataGridBrand.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DataGridBrand.Dock = DockStyle.Fill;
             DataGridBrand.Location = new Point(0, 90);
             DataGridBrand.Margin = new Padding(3, 4, 3, 4);
+            DataGridBrand.MultiSelect = false;
             DataGridBrand.Name = "DataGridBrand";
+            DataGridBrand.ReadOnly = true;
+            DataGridBrand.RowHeadersVisible = false;
             DataGridBrand.RowHeadersWidth = 51;
+            DataGridBrand.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             DataGridBrand.Size = new Size(914, 510);
             DataGridBrand.TabIndex = 1;
+            DataGridBrand.CellContentClick += DataGridBrand_CellContentClick;
             // 
             // FormBrand
             // 

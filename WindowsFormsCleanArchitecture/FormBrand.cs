@@ -15,6 +15,8 @@ namespace WindowsFormsCleanArchitecture
     {
         private readonly IBrandRepository _repository;
         private readonly IServiceProvider _serviceProvider;
+        private const string EditButtonColumnName = "btEdit";
+        private const string DeleteButtonColumnName = "btDelete";
 
         public FormBrand(IBrandRepository repository, IServiceProvider serviceProvider)
         {
@@ -32,6 +34,7 @@ namespace WindowsFormsCleanArchitecture
         private async void FormBrand_Load(object sender, EventArgs e)
         {
             await RefreshGrid();
+            AddColumns();
         }
 
         private async void BtNewBrand_Click(object sender, EventArgs e)
@@ -39,6 +42,99 @@ namespace WindowsFormsCleanArchitecture
             var frm = _serviceProvider.GetRequiredService<FormNewEditBrand>();
             frm.ShowDialog();
             await RefreshGrid();
+        }
+
+        private void AddColumns()
+        {
+            AddButtonColumn(EditButtonColumnName, "Editar", Color.Blue, Color.Navy);
+            AddButtonColumn(DeleteButtonColumnName, "Borrar", Color.Red, Color.Firebrick);
+        }
+
+        private void AddButtonColumn(
+            string name,
+            string text,
+            Color backColor,
+            Color selectionBackColor)
+        {
+            if (DataGridBrand.Columns.Contains(name))
+                return;
+
+            DataGridBrand.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = name,
+                Text = text,
+                HeaderText = string.Empty,
+                UseColumnTextForButtonValue = true,
+                Width = 80,
+                FlatStyle = FlatStyle.Flat,
+                SortMode = DataGridViewColumnSortMode.NotSortable,
+                DefaultCellStyle = new DataGridViewCellStyle
+                {
+                    BackColor = backColor,
+                    ForeColor = Color.White,
+                    SelectionBackColor = selectionBackColor,
+                    SelectionForeColor = Color.White,
+                    Alignment = DataGridViewContentAlignment.MiddleCenter,
+                }
+            });
+        }
+
+        private async void DataGridBrand_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            int idRow = Convert.ToInt32(DataGridBrand.Rows[e.RowIndex].Cells["Id"].Value);
+            string type = DataGridBrand.Columns[e.ColumnIndex].Name;
+
+            switch (type)
+            {
+                case EditButtonColumnName:
+                    await EditRow(idRow);
+                    break;
+                case DeleteButtonColumnName:
+                    string brandName = Convert.ToString(DataGridBrand.Rows[e.RowIndex].Cells["Name"].Value) ?? "";
+                    DeleteRow(idRow, brandName);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private async Task EditRow(int idRow)
+        {
+            var brand = await _repository.GetByIdAsync(idRow);
+
+            if (brand is null)
+            {
+                MessageBox.Show(
+                    this,
+                    "No se encontró la marca seleccionada.",
+                    "Marca no encontrada",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var frm = _serviceProvider.GetRequiredService<FormNewEditBrand>();
+            frm.SetInfo(brand);
+
+            if (frm.ShowDialog(this) == DialogResult.OK)
+                await RefreshGrid();
+        }
+
+        private void DeleteRow(int idRow, string brandName) {
+            var confirm = MessageBox.Show(
+                            this,
+                            $"¿Seguro que quieres eliminar la marca {brandName}?",
+                            "Confirma borrado",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+            {
+
+            }
         }
     }
 }
