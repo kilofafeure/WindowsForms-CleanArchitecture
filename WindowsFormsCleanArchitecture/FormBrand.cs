@@ -94,7 +94,7 @@ namespace WindowsFormsCleanArchitecture
                     break;
                 case DeleteButtonColumnName:
                     string brandName = Convert.ToString(DataGridBrand.Rows[e.RowIndex].Cells["Name"].Value) ?? "";
-                    DeleteRow(idRow, brandName);
+                    await DeleteRow(idRow, brandName);
                     break;
                 default:
                     break;
@@ -123,7 +123,7 @@ namespace WindowsFormsCleanArchitecture
                 await RefreshGrid();
         }
 
-        private void DeleteRow(int idRow, string brandName) {
+        private async void DeleteRow(int idRow, string brandName) {
             var confirm = MessageBox.Show(
                             this,
                             $"¿Seguro que quieres eliminar la marca {brandName}?",
