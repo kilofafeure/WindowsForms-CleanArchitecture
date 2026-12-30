@@ -29,35 +29,51 @@
         private void InitializeComponent()
         {
             PanelBrand = new Panel();
+            btNewBrand = new Button();
             DataGridBrand = new DataGridView();
+            PanelBrand.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridBrand).BeginInit();
             SuspendLayout();
             // 
             // PanelBrand
             // 
+            PanelBrand.Controls.Add(btNewBrand);
             PanelBrand.Dock = DockStyle.Top;
             PanelBrand.Location = new Point(0, 0);
+            PanelBrand.Margin = new Padding(3, 4, 3, 4);
             PanelBrand.Name = "PanelBrand";
-            PanelBrand.Size = new Size(800, 100);
+            PanelBrand.Size = new Size(914, 90);
             PanelBrand.TabIndex = 0;
+            // 
+            // btNewBrand
+            // 
+            btNewBrand.Location = new Point(12, 22);
+            btNewBrand.Name = "btNewBrand";
+            btNewBrand.Size = new Size(125, 32);
+            btNewBrand.TabIndex = 0;
+            btNewBrand.Text = "Nueva Marca";
+            btNewBrand.Click += BtNewBrand_Click;
             // 
             // DataGridBrand
             // 
             DataGridBrand.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DataGridBrand.Dock = DockStyle.Fill;
-            DataGridBrand.Location = new Point(0, 100);
+            DataGridBrand.Location = new Point(0, 90);
+            DataGridBrand.Margin = new Padding(3, 4, 3, 4);
             DataGridBrand.Name = "DataGridBrand";
-            DataGridBrand.Size = new Size(800, 350);
+            DataGridBrand.RowHeadersWidth = 51;
+            DataGridBrand.Size = new Size(914, 510);
             DataGridBrand.TabIndex = 1;
             // 
             // FormBrand
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(DataGridBrand);
             Controls.Add(PanelBrand);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FormBrand";
@@ -66,6 +82,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Marcas";
             Load += FormBrand_Load;
+            PanelBrand.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)DataGridBrand).EndInit();
             ResumeLayout(false);
         }
@@ -74,5 +91,6 @@
 
         private Panel PanelBrand;
         private DataGridView DataGridBrand;
+        private Button btNewBrand;
     }
 }
