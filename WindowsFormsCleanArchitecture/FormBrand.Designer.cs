@@ -51,7 +51,7 @@
             btNewBrand.Name = "btNewBrand";
             btNewBrand.Size = new Size(125, 32);
             btNewBrand.TabIndex = 0;
-            btNewBrand.Text = "Nueva Marca";
+            btNewBrand.Text = "New Brand";
             btNewBrand.Click += BtNewBrand_Click;
             // 
             // DataGridBrand
@@ -89,7 +89,7 @@
             ShowIcon = false;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Marcas";
+            Text = "Brands";
             Load += FormBrand_Load;
             PanelBrand.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)DataGridBrand).EndInit();

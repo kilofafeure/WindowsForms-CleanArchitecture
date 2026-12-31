@@ -36,10 +36,12 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { configuraciónToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.Padding = new Padding(7, 3, 0, 3);
+            menuStrip1.Size = new Size(914, 30);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -47,25 +49,26 @@
             // 
             configuraciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { marcasToolStripMenuItem });
             configuraciónToolStripMenuItem.Name = "configuraciónToolStripMenuItem";
-            configuraciónToolStripMenuItem.Size = new Size(95, 20);
-            configuraciónToolStripMenuItem.Text = "Configuración";
+            configuraciónToolStripMenuItem.Size = new Size(114, 24);
+            configuraciónToolStripMenuItem.Text = "Configuration";
             // 
             // marcasToolStripMenuItem
             // 
             marcasToolStripMenuItem.Name = "marcasToolStripMenuItem";
-            marcasToolStripMenuItem.Size = new Size(180, 22);
+            marcasToolStripMenuItem.Size = new Size(224, 26);
             marcasToolStripMenuItem.Text = "Marcas";
-            marcasToolStripMenuItem.Click += this.MarcasToolStripMenuItem_Click;
+            marcasToolStripMenuItem.Click += MarcasToolStripMenuItem_Click;
             // 
             // FormMain
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormMain";
-            Text = "Mi Formulario";
+            Text = "My Form";
             WindowState = FormWindowState.Maximized;
             Load += FormMain_Load;
             menuStrip1.ResumeLayout(false);

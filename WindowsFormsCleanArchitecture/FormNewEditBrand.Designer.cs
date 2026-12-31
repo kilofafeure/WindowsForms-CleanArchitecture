@@ -73,7 +73,8 @@
             Name = "FormNewEditBrand";
             ShowIcon = false;
             ShowInTaskbar = false;
-            Text = "Agregar/Editar Marca";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Add/Edit Brand";
             ResumeLayout(false);
             PerformLayout();
         }
