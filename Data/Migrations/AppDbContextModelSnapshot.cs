@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222173157_InitialCreate";
+    public override string LastMigrationId => "20261231185703_AddBeer";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,6 +25,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("Models.BeerModel", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<decimal>("Alcohol")
+                    .HasColumnType("numeric");
+
+                b.Property<int?>("BrandId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("BrandId");
+
+                b.ToTable("Beer");
+            });
 
         modelBuilder.Entity("Models.BrandModel", b =>
             {
@@ -44,6 +69,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Brand");
+            });
+
+        modelBuilder.Entity("Models.BeerModel", b =>
+            {
+                b.HasOne("Models.BrandModel", null)
+                    .WithMany()
+                    .HasForeignKey("BrandId")
+                    .OnDelete(DeleteBehavior.SetNull);
             });
 #pragma warning restore 612, 618
     }
