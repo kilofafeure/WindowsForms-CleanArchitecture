@@ -52,6 +52,11 @@ namespace WindowsFormsCleanArchitecture
             services.AddTransient<IBrandRepository, BrandRepository>();
             services.AddTransient<IRepository<Brand>, BrandRepository>();
 
+            services.AddTransient<AddBeer>();
+            services.AddTransient<EditBeer>();
+            services.AddTransient<IBeerRepository, BeerRepository>();
+            services.AddTransient<IRepository<Beer>, BeerRepository>();
+
             services.AddTransient<FormMain>();
             services.AddTransient<FormBrand>();
             services.AddTransient<FormNewEditBrand>();
