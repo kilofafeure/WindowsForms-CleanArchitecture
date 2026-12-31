@@ -109,8 +109,8 @@ namespace WindowsFormsCleanArchitecture
             {
                 MessageBox.Show(
                     this,
-                    "No se encontró la marca seleccionada.",
-                    "Marca no encontrada",
+                    "Selected brand not found.",
+                    "Brand not found",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
@@ -123,18 +123,30 @@ namespace WindowsFormsCleanArchitecture
                 await RefreshGrid();
         }
 
-        private async void DeleteRow(int idRow, string brandName) {
+        private async Task DeleteRow(int idRow, string brandName)
+        {
             var confirm = MessageBox.Show(
-                            this,
-                            $"¿Seguro que quieres eliminar la marca {brandName}?",
-                            "Confirma borrado",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Warning);
+                this,
+                $"Are you sure you want to delete the brand {brandName}?",
+                "Confirm deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
 
-            if (confirm == DialogResult.Yes)
+            if (confirm != DialogResult.Yes)
+                return;
+
+            if (!await _repository.DeleteAsync(idRow))
             {
-
+                MessageBox.Show(
+                    this,
+                    "Selected brand not found.",
+                    "Brand not found",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
             }
+
+            await RefreshGrid();
         }
     }
 }

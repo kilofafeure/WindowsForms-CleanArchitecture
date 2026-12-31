@@ -19,7 +19,7 @@ namespace ApplicationBusiness
             if (await _repository.ExistsByNameAsync(normalizedName))
             {
                 throw new InvalidOperationException(
-                    $"Ya existe una marca llamada '{normalizedName}'.");
+                    $"The brand name '{normalizedName}' is already taken.");
             }
 
             brand.Name = normalizedName;

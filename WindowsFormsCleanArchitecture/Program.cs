@@ -48,6 +48,7 @@ namespace WindowsFormsCleanArchitecture
                 options.UseNpgsql(connectionString));
 
             services.AddTransient<AddBrand>();
+            services.AddTransient<EditBrand>();
             services.AddTransient<IBrandRepository, BrandRepository>();
             services.AddTransient<IRepository<Brand>, BrandRepository>();
 
