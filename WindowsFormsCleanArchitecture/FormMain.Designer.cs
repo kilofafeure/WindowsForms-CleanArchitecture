@@ -31,6 +31,7 @@
             menuStrip1 = new MenuStrip();
             configuraciónToolStripMenuItem = new ToolStripMenuItem();
             marcasToolStripMenuItem = new ToolStripMenuItem();
+            beersToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,7 +48,7 @@
             // 
             // configuraciónToolStripMenuItem
             // 
-            configuraciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { marcasToolStripMenuItem });
+            configuraciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { marcasToolStripMenuItem, beersToolStripMenuItem });
             configuraciónToolStripMenuItem.Name = "configuraciónToolStripMenuItem";
             configuraciónToolStripMenuItem.Size = new Size(114, 24);
             configuraciónToolStripMenuItem.Text = "Configuration";
@@ -56,8 +57,15 @@
             // 
             marcasToolStripMenuItem.Name = "marcasToolStripMenuItem";
             marcasToolStripMenuItem.Size = new Size(224, 26);
-            marcasToolStripMenuItem.Text = "Marcas";
+            marcasToolStripMenuItem.Text = "Brands";
             marcasToolStripMenuItem.Click += MarcasToolStripMenuItem_Click;
+            // 
+            // beersToolStripMenuItem
+            // 
+            beersToolStripMenuItem.Name = "beersToolStripMenuItem";
+            beersToolStripMenuItem.Size = new Size(224, 26);
+            beersToolStripMenuItem.Text = "Beers";
+            beersToolStripMenuItem.Click += BeersToolStripMenuItem_Click;
             // 
             // FormMain
             // 
@@ -82,5 +90,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem configuraciónToolStripMenuItem;
         private ToolStripMenuItem marcasToolStripMenuItem;
+        private ToolStripMenuItem beersToolStripMenuItem;
     }
 }

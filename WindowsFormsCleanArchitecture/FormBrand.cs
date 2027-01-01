@@ -25,16 +25,16 @@ namespace WindowsFormsCleanArchitecture
             _serviceProvider = serviceProvider;
         }
 
-        private async Task RefreshGrid()
-        {
-            var brands = await _repository.GetAllAsync();
-            DataGridBrand.DataSource = brands;
-        }
-
         private async void FormBrand_Load(object sender, EventArgs e)
         {
             await RefreshGrid();
             AddColumns();
+        }
+
+        private async Task RefreshGrid()
+        {
+            var brands = await _repository.GetAllAsync();
+            DataGridBrand.DataSource = brands;
         }
 
         private async void BtNewBrand_Click(object sender, EventArgs e)

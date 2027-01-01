@@ -25,5 +25,11 @@ namespace WindowsFormsCleanArchitecture
             var frm = _serviceProvider.GetRequiredService<FormBrand>();
             frm.ShowDialog();
         }
+
+        private void BeersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var frm = _serviceProvider.GetRequiredService<FormBeer>();
+            frm.ShowDialog();
+        }
     }
 }

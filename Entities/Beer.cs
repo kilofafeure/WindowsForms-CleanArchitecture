@@ -6,7 +6,7 @@ namespace Entities
 {
     public class Beer
     {
-        private const decimal StrongBeerAlcoholThreshold = 7.5m;
+        private const decimal StrongBeerAlcoholThreshold = 6.99m;
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public int? BrandId { get; set; }
