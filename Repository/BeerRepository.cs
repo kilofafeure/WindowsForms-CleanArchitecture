@@ -16,6 +16,18 @@ namespace Repository
                     && (excludingBeerId == null || beer.Id != excludingBeerId));
         }
 
+        public async Task<IEnumerable<Beer>> GetBeersByBrandIdAsync(int brandId)
+            => await _context.Beers
+                    .Where(beer => beer.BrandId == brandId)
+                    .Select(beer => new Beer
+                    {
+                        Id = beer.Id,
+                        Name = beer.Name,
+                        Alcohol = beer.Alcohol,
+                        BrandId = beer.BrandId
+                    })
+                    .ToListAsync();
+
         public async Task AddAsync(Beer entity)
         {
             var beerModel = new Models.BeerModel
