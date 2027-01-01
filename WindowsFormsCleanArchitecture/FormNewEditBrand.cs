@@ -54,9 +54,8 @@ namespace WindowsFormsCleanArchitecture
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    this,
-                    ex.Message,
-                    "Failed to save brand.",
+                    $"Error: {ex.Message}",
+                    "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }

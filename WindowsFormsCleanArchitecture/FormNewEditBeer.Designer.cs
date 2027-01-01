@@ -42,16 +42,18 @@
             btBeerSave.Location = new Point(475, 168);
             btBeerSave.Name = "btBeerSave";
             btBeerSave.Size = new Size(94, 29);
-            btBeerSave.TabIndex = 5;
+            btBeerSave.TabIndex = 4;
             btBeerSave.Text = "Save";
             btBeerSave.UseVisualStyleBackColor = true;
+            btBeerSave.Click += BtBeerSave_Click;
             // 
             // tBBeerName
             // 
             tBBeerName.Location = new Point(89, 21);
+            tBBeerName.MaxLength = 50;
             tBBeerName.Name = "tBBeerName";
             tBBeerName.Size = new Size(480, 27);
-            tBBeerName.TabIndex = 4;
+            tBBeerName.TabIndex = 1;
             // 
             // label1
             // 
@@ -79,15 +81,15 @@
             label3.Size = new Size(55, 20);
             label3.TabIndex = 7;
             label3.Text = "Brand: ";
-            label3.Click += label3_Click;
             // 
             // cboBrand
             // 
+            cboBrand.DropDownStyle = ComboBoxStyle.DropDownList;
             cboBrand.FormattingEnabled = true;
-            cboBrand.Location = new Point(89, 105);
+            cboBrand.Location = new Point(89, 107);
             cboBrand.Name = "cboBrand";
             cboBrand.Size = new Size(480, 28);
-            cboBrand.TabIndex = 8;
+            cboBrand.TabIndex = 3;
             // 
             // maskedTextBox1
             // 
@@ -95,7 +97,7 @@
             maskedTextBox1.Mask = "00.??%";
             maskedTextBox1.Name = "maskedTextBox1";
             maskedTextBox1.Size = new Size(52, 27);
-            maskedTextBox1.TabIndex = 10;
+            maskedTextBox1.TabIndex = 2;
             // 
             // FormNewEditBeer
             // 

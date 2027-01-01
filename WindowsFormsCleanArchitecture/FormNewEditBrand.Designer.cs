@@ -45,6 +45,7 @@
             // tBBrandName
             // 
             tBBrandName.Location = new Point(71, 24);
+            tBBrandName.MaxLength = 50;
             tBBrandName.Name = "tBBrandName";
             tBBrandName.Size = new Size(431, 27);
             tBBrandName.TabIndex = 1;

@@ -108,11 +108,11 @@ namespace WindowsFormsCleanArchitecture
                 return;
             }
 
-            //using var frm = _serviceProvider.GetRequiredService<FormNewEditBrand>();
-            //frm.SetInfo(beer);
+            using var frm = _serviceProvider.GetRequiredService<FormNewEditBeer>();
+            frm.Beer = beer;
 
-            //if (frm.ShowDialog(this) == DialogResult.OK)
-            await RefreshGrid();
+            if (frm.ShowDialog(this) == DialogResult.OK)
+                await RefreshGrid();
         }
 
         private async Task DeleteRow(int idRow, string beerName)

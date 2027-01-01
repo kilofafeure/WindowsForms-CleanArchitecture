@@ -11,7 +11,14 @@ namespace ApplicationBusiness
         {
             if (string.IsNullOrWhiteSpace(beer.Name))
             {
-                throw new ArgumentException("Beer name cannot be empty, it's mandatory.");
+                throw new ArgumentException("Beer name is required.");
+            }
+
+            if (beer.Alcohol <= 0m || beer.Alcohol > 100m)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(beer.Alcohol),
+                    "Alcohol percentage must be greater than 0 and no more than 100.");
             }
 
             var normalizedName = beer.Name.Trim();
