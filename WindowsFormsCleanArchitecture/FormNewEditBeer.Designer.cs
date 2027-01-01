@@ -33,8 +33,10 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
+            labelAlcoholPercent = new Label();
             cboBrand = new ComboBox();
-            maskedTextBox1 = new MaskedTextBox();
+            nudAlcohol = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)nudAlcohol).BeginInit();
             SuspendLayout();
             // 
             // btBeerSave
@@ -82,6 +84,15 @@
             label3.TabIndex = 7;
             label3.Text = "Brand: ";
             // 
+            // labelAlcoholPercent
+            // 
+            labelAlcoholPercent.AutoSize = true;
+            labelAlcoholPercent.Location = new Point(159, 66);
+            labelAlcoholPercent.Name = "labelAlcoholPercent";
+            labelAlcoholPercent.Size = new Size(21, 20);
+            labelAlcoholPercent.TabIndex = 8;
+            labelAlcoholPercent.Text = "%";
+            // 
             // cboBrand
             // 
             cboBrand.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -91,20 +102,24 @@
             cboBrand.Size = new Size(480, 28);
             cboBrand.TabIndex = 3;
             // 
-            // maskedTextBox1
+            // nudAlcohol
             // 
-            maskedTextBox1.Location = new Point(89, 63);
-            maskedTextBox1.Mask = "00.??%";
-            maskedTextBox1.Name = "maskedTextBox1";
-            maskedTextBox1.Size = new Size(52, 27);
-            maskedTextBox1.TabIndex = 2;
+            nudAlcohol.DecimalPlaces = 2;
+            nudAlcohol.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
+            nudAlcohol.Minimum = 0m;
+            nudAlcohol.Maximum = 100m;
+            nudAlcohol.Location = new Point(89, 63);
+            nudAlcohol.Name = "nudAlcohol";
+            nudAlcohol.Size = new Size(64, 27);
+            nudAlcohol.TabIndex = 2;
             // 
             // FormNewEditBeer
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(594, 209);
-            Controls.Add(maskedTextBox1);
+            Controls.Add(labelAlcoholPercent);
+            Controls.Add(nudAlcohol);
             Controls.Add(cboBrand);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -120,6 +135,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Add/Edit Beer";
             Load += FormNewEditBeer_Load;
+            ((System.ComponentModel.ISupportInitialize)nudAlcohol).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -131,7 +147,8 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private Label labelAlcoholPercent;
         private ComboBox cboBrand;
-        private MaskedTextBox maskedTextBox1;
+        private NumericUpDown nudAlcohol;
     }
 }

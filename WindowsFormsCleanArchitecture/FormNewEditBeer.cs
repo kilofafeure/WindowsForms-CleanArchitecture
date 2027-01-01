@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
 
@@ -59,7 +58,7 @@ namespace WindowsFormsCleanArchitecture
                 return;
 
             tBBeerName.Text = _beer.Name;
-            maskedTextBox1.Text = _beer.Alcohol.ToString(CultureInfo.CurrentCulture);
+            nudAlcohol.Value = _beer.Alcohol;
 
             if (_beer.BrandId.HasValue)
                 cboBrand.SelectedValue = _beer.BrandId.Value;
@@ -72,17 +71,6 @@ namespace WindowsFormsCleanArchitecture
 
             try
             {
-                if (!decimal.TryParse(maskedTextBox1.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out var alcohol))
-                {
-                    MessageBox.Show(
-                        this,
-                        "Enter a valid alcohol percentage.",
-                        "Invalid value",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
-                }
-
                 var beer = _beer ?? new Beer
                 {
                     Name = string.Empty
@@ -92,7 +80,7 @@ namespace WindowsFormsCleanArchitecture
                 beer.BrandId = cboBrand.SelectedValue is int brandId
                     ? brandId
                     : null;
-                beer.Alcohol = alcohol;
+                beer.Alcohol = nudAlcohol.Value;
 
                 if (_beer is null)
                     await _addBeer.ExecuteAsync(beer);
