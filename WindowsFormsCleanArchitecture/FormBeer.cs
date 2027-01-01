@@ -1,4 +1,5 @@
 ﻿using ApplicationBusiness.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -68,6 +69,83 @@ namespace WindowsFormsCleanArchitecture
                     Alignment = DataGridViewContentAlignment.MiddleCenter,
                 }
             });
+        }
+
+        private async void DataGridBeer_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            int idRow = Convert.ToInt32(DataGridBeer.Rows[e.RowIndex].Cells["Id"].Value);
+            string type = DataGridBeer.Columns[e.ColumnIndex].Name;
+
+            switch (type)
+            {
+                case EditButtonColumnName:
+                    await EditRow(idRow);
+                    break;
+                case DeleteButtonColumnName:
+                    string beerName = Convert.ToString(DataGridBeer.Rows[e.RowIndex].Cells["Name"].Value) ?? "";
+                    await DeleteRow(idRow, beerName);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private async Task EditRow(int idRow)
+        {
+            var beer = await _repository.GetByIdAsync(idRow);
+
+            if (beer is null)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selected beer not found.",
+                    "Beer not found",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            //using var frm = _serviceProvider.GetRequiredService<FormNewEditBrand>();
+            //frm.SetInfo(beer);
+
+            //if (frm.ShowDialog(this) == DialogResult.OK)
+            await RefreshGrid();
+        }
+
+        private async Task DeleteRow(int idRow, string beerName)
+        {
+            var confirm = MessageBox.Show(
+                this,
+                $"Are you sure you want to delete the beer {beerName}?",
+                "Confirm deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            if (!await _repository.DeleteAsync(idRow))
+            {
+                MessageBox.Show(
+                    this,
+                    "Selected beer not found.",
+                    "Beer not found",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            await RefreshGrid();
+        }
+
+        private async void BtNewBeer_Click(object sender, EventArgs e)
+        {
+            var frm = _serviceProvider.GetRequiredService<FormNewEditBeer>();
+            frm.ShowDialog(this);
+            await RefreshGrid();
         }
     }
 }

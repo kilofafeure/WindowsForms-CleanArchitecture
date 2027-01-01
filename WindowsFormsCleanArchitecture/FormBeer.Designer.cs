@@ -52,6 +52,7 @@
             btNewBeer.Size = new Size(125, 32);
             btNewBeer.TabIndex = 0;
             btNewBeer.Text = "New Beer";
+            btNewBeer.Click += BtNewBeer_Click;
             // 
             // DataGridBeer
             // 
@@ -71,6 +72,7 @@
             DataGridBeer.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             DataGridBeer.Size = new Size(800, 360);
             DataGridBeer.TabIndex = 2;
+            DataGridBeer.CellContentClick += DataGridBeer_CellContentClick;
             // 
             // FormBeer
             // 

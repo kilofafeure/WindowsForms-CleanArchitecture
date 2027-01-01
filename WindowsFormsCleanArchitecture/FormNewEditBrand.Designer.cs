@@ -38,9 +38,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(12, 27);
             label1.Name = "label1";
-            label1.Size = new Size(57, 20);
+            label1.Size = new Size(55, 20);
             label1.TabIndex = 0;
-            label1.Text = "Marca: ";
+            label1.Text = "Brand: ";
             // 
             // tBBrandName
             // 
@@ -55,7 +55,7 @@
             btBrandSave.Name = "btBrandSave";
             btBrandSave.Size = new Size(94, 29);
             btBrandSave.TabIndex = 2;
-            btBrandSave.Text = "Guardar";
+            btBrandSave.Text = "Save";
             btBrandSave.UseVisualStyleBackColor = true;
             btBrandSave.Click += BtBrandSave_Click;
             // 
@@ -64,7 +64,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
-            ClientSize = new Size(566, 155);
+            ClientSize = new Size(518, 155);
             Controls.Add(btBrandSave);
             Controls.Add(tBBrandName);
             Controls.Add(label1);
